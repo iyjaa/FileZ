@@ -38,6 +38,12 @@ android {
     }
     kotlin { jvmToolchain(21) }
     buildFeatures { compose = true }
+    // The libraries ship duplicate metadata files
+    packaging {
+        resources {
+            excludes += setOf("META-INF/LICENSE*", "META-INF/NOTICE*", "META-INF/DEPENDENCIES", "META-INF/versions/**")
+        }
+    }
 }
 
 // Always try to match the versions of library to the versions used in Xed-Editor
@@ -83,6 +89,11 @@ dependencies {
     compileOnly(libs.pine.core)
     compileOnly(libs.androidx.lifecycle.process)
     compileOnly(libs.androidsvg.aar)
+
+    // Not part of Xed-Editor, so these are packed into the extension
+    implementation("org.apache.commons:commons-compress:1.28.0")
+    implementation("org.tukaani:xz:1.10")
+    implementation("com.github.junrar:junrar:7.5.5")
 }
 
 //  ---------------- below is the code for automatically updating the sdk.jar --------------------

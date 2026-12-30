@@ -7,7 +7,7 @@ A file manager for internal storage inside an Xed-Editor tab.
 - Browse folders and open files in the editor
 - Create folders and files, rename, copy, move, delete
 - Select multiple items (long press)
-- Compress to ZIP and extract ZIP
+- Compress to ZIP or 7z, extract ZIP, 7z and RAR
 
 ## Usage
 
@@ -16,7 +16,8 @@ Xed-Editor needs storage access ("All files access").
 
 ## Limitations
 
-- ZIP only; encrypted archives are not supported
+- RAR can only be extracted, and only the RAR4 format
+- Encrypted archives are not supported
 - No progress bar; do not close Xed-Editor while an operation is running
 - Folders containing symbolic links cannot be copied or compressed
 

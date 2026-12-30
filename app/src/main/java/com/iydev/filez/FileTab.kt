@@ -61,6 +61,7 @@ class FileTab(tabName: String) : Tab() {
     private var prompt by mutableStateOf<Prompt?>(null)
     private var confirmDelete by mutableStateOf(false)
     private var archive by mutableStateOf<File?>(null)
+    private var toCompress by mutableStateOf<List<File>?>(null)
 
     private fun load(target: File = dir) {
         if (target != dir) selected = emptySet()
@@ -84,8 +85,8 @@ class FileTab(tabName: String) : Tab() {
             try {
                 withContext(Dispatchers.IO) { action() }
                 message = "Done"
-            } catch (e: Exception) {
-                message = "Failed: ${e.message}"
+            } catch (e: Throwable) {
+                message = "Failed: ${e.message ?: e.javaClass.simpleName}"
             }
             busy = false
             selected = emptySet()
@@ -114,19 +115,10 @@ class FileTab(tabName: String) : Tab() {
         }
     }
 
-    private fun compress() {
-        val sources = selected.toList()
-        val parent = dir
-        val initial = (sources.singleOrNull()?.nameWithoutExtension?.ifBlank { null } ?: "archive") + ".zip"
-        prompt = Prompt("Compress to ZIP", initial) { name ->
-            run { zip(sources, freeFile(parent, name)) }
-        }
-    }
-
     private fun open(item: Item) {
         when {
             item.isDir -> load(item.file)
-            item.file.extension.lowercase() == "zip" -> archive = item.file
+            isArchive(item.file) -> archive = item.file
             else -> {
                 val manager = MainActivity.instance?.viewModel?.editorManager ?: return
                 scope.launch {
@@ -212,7 +204,7 @@ class FileTab(tabName: String) : Tab() {
             Text(
                 when {
                     item.isDir -> "📁"
-                    item.file.extension.lowercase() == "zip" -> "📦"
+                    isArchive(item.file) -> "📦"
                     else -> "📄"
                 }
             )
@@ -245,7 +237,11 @@ class FileTab(tabName: String) : Tab() {
                         onClick = { rename(selected.first()) },
                         enabled = !busy && selected.size == 1,
                     ) { Text("Rename") }
-                    TextButton(onClick = { compress() }, enabled = !busy) { Text("Zip") }
+                    TextButton(onClick = { toCompress = selected.toList() }, enabled = !busy) { Text("Compress") }
+                    val picked = selected.singleOrNull()?.takeIf { it.isFile && isArchive(it) }
+                    if (picked != null) {
+                        TextButton(onClick = { run { extract(picked) } }, enabled = !busy) { Text("Extract") }
+                    }
                     TextButton(onClick = { selected = emptySet() }) { Text("Cancel") }
                 }
             }
@@ -286,6 +282,9 @@ class FileTab(tabName: String) : Tab() {
                 dismissButton = { TextButton(onClick = { prompt = null }) { Text("Cancel") } },
             )
         }
+        toCompress?.let { sources ->
+            CompressDialog(sources)
+        }
         if (confirmDelete) {
             val targets = selected.toList()
             AlertDialog(
@@ -311,7 +310,7 @@ class FileTab(tabName: String) : Tab() {
                 confirmButton = {
                     TextButton(onClick = {
                         archive = null
-                        run { unzip(file) }
+                        run { extract(file) }
                     }) { Text("Extract") }
                 },
                 // Lets an archive be renamed, moved or deleted
@@ -323,5 +322,39 @@ class FileTab(tabName: String) : Tab() {
                 },
             )
         }
+    }
+
+    @Composable
+    private fun CompressDialog(sources: List<File>) {
+        var format by remember { mutableStateOf("zip") }
+        var text by remember {
+            mutableStateOf(sources.singleOrNull()?.nameWithoutExtension?.ifBlank { null } ?: "archive")
+        }
+        AlertDialog(
+            onDismissRequest = { toCompress = null },
+            title = { Text("Compress") },
+            text = {
+                Column {
+                    OutlinedTextField(text, { text = it }, singleLine = true, label = { Text("Name") })
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("zip", "7z").forEach { type ->
+                            FilterChip(selected = format == type, onClick = { format = type }, label = { Text(".$type") })
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = validName(text),
+                    onClick = {
+                        val parent = dir
+                        val fileName = "$text.$format"
+                        toCompress = null
+                        run { compress(sources, freeFile(parent, fileName)) }
+                    },
+                ) { Text("Compress") }
+            },
+            dismissButton = { TextButton(onClick = { toCompress = null }) { Text("Cancel") } },
+        )
     }
 }
