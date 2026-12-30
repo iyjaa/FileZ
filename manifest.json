@@ -4,7 +4,7 @@
   "name": "FileZ",
   "mainClass": "com.iydev.filez.Main",
   "version": "0.1.0",
-  "description": "File manager with ZIP support inside an Xed-Editor tab",
+  "description": "File manager with tab support inside an Xed-Editor tab",
   "author": {
     "displayName": "izra",
     "github": "iyjaa"
