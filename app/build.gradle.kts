@@ -41,7 +41,13 @@ android {
     // The libraries ship duplicate metadata files
     packaging {
         resources {
-            excludes += setOf("META-INF/LICENSE*", "META-INF/NOTICE*", "META-INF/DEPENDENCIES", "META-INF/versions/**")
+            excludes +=
+                setOf(
+                    "META-INF/LICENSE*",
+                    "META-INF/NOTICE*",
+                    "META-INF/DEPENDENCIES",
+                    "META-INF/versions/**",
+                )
         }
     }
 }

@@ -17,7 +17,8 @@ private fun isLink(file: File) = Files.isSymbolicLink(file.toPath())
 fun freeFile(dir: File, name: String): File {
     var file = File(dir, name)
     var n = 1
-    val ext = name.substringAfterLast('.', "").let { if (it.isEmpty() || name == ".$it") "" else ".$it" }
+    val ext =
+        name.substringAfterLast('.', "").let { if (it.isEmpty() || name == ".$it") "" else ".$it" }
     while (file.exists()) file = File(dir, "${name.removeSuffix(ext)} (${n++})$ext")
     return file
 }
@@ -44,7 +45,10 @@ private fun copyTree(source: File, target: File) {
 fun paste(source: File, dir: File, move: Boolean) {
     if (!source.exists()) error("${source.name} no longer exists")
     if (move && source.parentFile == dir) return
-    if (dir.canonicalPath == source.canonicalPath || dir.canonicalPath.startsWith(source.canonicalPath + "/")) {
+    if (
+        dir.canonicalPath == source.canonicalPath ||
+            dir.canonicalPath.startsWith(source.canonicalPath + "/")
+    ) {
         error("Cannot put a folder inside itself")
     }
     val target = freeFile(dir, source.name)
@@ -113,10 +117,16 @@ fun compress(sources: List<File>, target: File) {
 }
 
 // Creates one archive entry below the target folder
-private fun writeEntry(target: File, name: String, isDir: Boolean, content: (OutputStream) -> Unit) {
+private fun writeEntry(
+    target: File,
+    name: String,
+    isDir: Boolean,
+    content: (OutputStream) -> Unit,
+) {
     val out = File(target, name)
     // Block entries such as ../../x that escape the target folder
-    if (!out.canonicalPath.startsWith(target.canonicalPath + "/")) error("Unsafe path in archive: $name")
+    if (!out.canonicalPath.startsWith(target.canonicalPath + "/"))
+        error("Unsafe path in archive: $name")
     if (isDir) {
         out.mkdirs()
     } else {
@@ -140,7 +150,8 @@ private fun un7z(archive: File, target: File) {
         val buffer = ByteArray(64 * 1024)
         while (true) {
             val entry = sevenZ.nextEntry ?: break
-            writeEntry(target, entry.name ?: archive.nameWithoutExtension, entry.isDirectory) { out ->
+            writeEntry(target, entry.name ?: archive.nameWithoutExtension, entry.isDirectory) { out
+                ->
                 while (true) {
                     val count = sevenZ.read(buffer)
                     if (count < 0) break
