@@ -11,7 +11,7 @@ A file manager for internal storage inside an Xed-Editor tab.
 
 ## Usage
 
-Open any file, then tap the FileZ (menu lines) icon on the editor toolbar.
+Tap the FileZ (menu lines) icon on the top toolbar. No file needs to be open.
 Xed-Editor needs storage access ("All files access").
 
 ## Limitations

@@ -3,7 +3,7 @@
   "id": "com.iydev.iyjaa.filez",
   "name": "FileZ",
   "mainClass": "com.iydev.filez.Main",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "File manager with tab support inside an Xed-Editor tab",
   "author": {
     "displayName": "izra",
