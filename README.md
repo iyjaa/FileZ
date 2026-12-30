@@ -1,0 +1,25 @@
+# FileZ
+
+A file manager for internal storage inside an Xed-Editor tab.
+
+## Features
+
+- Browse folders and open files in the editor
+- Create folders and files, rename, copy, move, delete
+- Select multiple items (long press)
+- Compress to ZIP and extract ZIP
+
+## Usage
+
+Open any file, then tap the FileZ (menu lines) icon on the editor toolbar.
+Xed-Editor needs storage access ("All files access").
+
+## Limitations
+
+- ZIP only; encrypted archives are not supported
+- No progress bar; do not close Xed-Editor while an operation is running
+- Folders containing symbolic links cannot be copied or compressed
+
+## Building
+
+`sh ./compileDebug` (JDK 21 and Android SDK), or use GitHub Actions.

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Xed-Editor/Xed-Schemas/main/extension.json",
+  "id": "com.iydev.iyjaa.filez",
+  "name": "FileZ",
+  "mainClass": "com.iydev.filez.Main",
+  "version": "0.1.0",
+  "description": "File manager with ZIP support inside an Xed-Editor tab",
+  "author": {
+    "displayName": "izra",
+    "github": "iyjaa"
+  },
+  "minAppVersion": 115,
+  "license": "Apache 2.0",
+  "tags": ["file manager", "zip", "tab"],
+  "repository": "https://github.com/iyjaa/FileZ",
+  "type": "extension",
+  "hasSettings": false
+}
