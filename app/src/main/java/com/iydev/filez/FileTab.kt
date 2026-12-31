@@ -9,7 +9,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -44,7 +43,7 @@ private fun sizeText(bytes: Long) =
 
 class FileTab(tabName: String) : Tab() {
     override val name: String = tabName
-    override val icon: ImageVector = Icons.Default.Menu
+    override val icon: ImageVector = FolderIcon
     override var title: String by mutableStateOf(tabName)
 
     // Not cancelled with the tab, so a running copy or move is never cut off halfway

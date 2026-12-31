@@ -1,8 +1,6 @@
 package com.iydev.filez
 
 import androidx.annotation.Keep
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Menu
 import com.rk.activities.main.MainActivity
 import com.rk.commands.ActionContext
 import com.rk.commands.Command
@@ -23,7 +21,7 @@ class Main(context: ExtensionContext) : ExtensionAPI(context) {
 
             override fun getLabel(): String = "FileZ"
 
-            override fun getIcon(): Icon = Icon.VectorIcon(Icons.Default.Menu)
+            override fun getIcon(): Icon = Icon.VectorIcon(FolderIcon)
 
             override fun execute(context: ActionContext) {
                 val tabs = MainActivity.instance?.viewModel?.tabManager ?: return
