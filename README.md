@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="icon.png" width="96" alt="FileZ icon">
+</p>
+
 # FileZ
 
 A file manager for internal storage inside an Xed-Editor tab.
@@ -8,6 +12,14 @@ A file manager for internal storage inside an Xed-Editor tab.
 - Create folders and files, rename, copy, move, delete
 - Select multiple items (long press)
 - Compress to ZIP or 7z, extract ZIP, 7z and RAR
+
+## Requirements
+
+- Xed-Editor version code 115 or newer.
+
+## Installation
+
+Download the `.xed` file from the Releases page, then import it in **Settings → Extensions**.
 
 ## Usage
 
@@ -24,3 +36,11 @@ Xed-Editor needs storage access ("All files access").
 ## Building
 
 `sh ./compileDebug` (JDK 21 and Android SDK), or use GitHub Actions.
+
+## Changes
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
